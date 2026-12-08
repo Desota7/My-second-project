@@ -75,7 +75,7 @@ void findBook() {
     cout << "Ваш выбор: ";
     int choice;
     cin >> choice;
-    cin.ignore((numeric_limits<streamsize>::max)(), '\n'); // ТУТ СКОБКИ
+    cin.ignore((numeric_limits<streamsize>::max)(), '\n'); 
     cout << "Введите запрос: ";
     string query;
     getline(cin, query);
@@ -100,7 +100,7 @@ void addBook() {
     cout << "Название: "; getline(cin, b.title);
     cout << "Автор: ";    getline(cin, b.author);
     cout << "Год: ";      cin >> b.year;
-    cin.ignore((numeric_limits<streamsize>::max)(), '\n'); // ТУТ СКОБКИ
+    cin.ignore((numeric_limits<streamsize>::max)(), '\n'); 
     cout << "ISBN: ";     getline(cin, b.isbn);
     if (findIndexByIsbn(b.isbn) != -1) {
         cout << "Ошибка: книга с таким ISBN уже есть.\n"; return;
@@ -175,11 +175,11 @@ int main() {
         printMenu();
         if (!(cin >> choice)) {
             cin.clear();
-            cin.ignore((numeric_limits<streamsize>::max)(), '\n'); // ТУТ СКОБКИ
+            cin.ignore((numeric_limits<streamsize>::max)(), '\n'); 
             cout << "Ошибка ввода.\n";
             continue;
         }
-        cin.ignore((numeric_limits<streamsize>::max)(), '\n'); // ТУТ СКОБКИ
+        cin.ignore((numeric_limits<streamsize>::max)(), '\n'); 
         switch (choice) {
         case 1: addBook();      break;
         case 2: showAllBooks(); break;
