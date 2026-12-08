@@ -4,6 +4,7 @@
 #include <limits>
 #include <clocale>
 #include <fstream>
+#include <windows.h>
 
 using namespace std;
 
@@ -74,7 +75,7 @@ void findBook() {
     cout << "Ваш выбор: ";
     int choice;
     cin >> choice;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cin.ignore((numeric_limits<streamsize>::max)(), '\n'); // ТУТ СКОБКИ
     cout << "Введите запрос: ";
     string query;
     getline(cin, query);
@@ -99,7 +100,7 @@ void addBook() {
     cout << "Название: "; getline(cin, b.title);
     cout << "Автор: ";    getline(cin, b.author);
     cout << "Год: ";      cin >> b.year;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cin.ignore((numeric_limits<streamsize>::max)(), '\n'); // ТУТ СКОБКИ
     cout << "ISBN: ";     getline(cin, b.isbn);
     if (findIndexByIsbn(b.isbn) != -1) {
         cout << "Ошибка: книга с таким ISBN уже есть.\n"; return;
@@ -166,17 +167,19 @@ void printMenu() {
 
 int main() {
     setlocale(LC_ALL, "Russian");
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
     loadFromFile();
     int choice;
     do {
         printMenu();
         if (!(cin >> choice)) {
             cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cin.ignore((numeric_limits<streamsize>::max)(), '\n'); // ТУТ СКОБКИ
             cout << "Ошибка ввода.\n";
             continue;
         }
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cin.ignore((numeric_limits<streamsize>::max)(), '\n'); // ТУТ СКОБКИ
         switch (choice) {
         case 1: addBook();      break;
         case 2: showAllBooks(); break;
