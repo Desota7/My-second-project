@@ -1,0 +1,4 @@
+library.txt
+library
+*.o
+*.exe
